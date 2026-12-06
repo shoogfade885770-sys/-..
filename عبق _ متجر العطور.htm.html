@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عبق | متجر العطور</title>
+
+<style>
+:root {
+  --cream: #f8f3eb;
+  --white: #fffdf9;
+  --gold: #b68b45;
+  --brown: #4b3328;
+  --soft: #e9dcc9;
+  --text: #382a23;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.8;
+}
+
+header {
+  background: var(--brown);
+  color: white;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: bold;
+  color: #f2d7a4;
+}
+
+nav {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  background: transparent;
+  color: white;
+  border: 0;
+  padding: 9px 13px;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--gold);
+}
+
+main {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 18px;
+  min-height: 65vh;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  background:
+  linear-gradient(110deg,rgba(49,31,23,.82),rgba(49,31,23,.38)),
+  url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1500&q=85')
+  center/cover;
+
+  min-height: 360px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  padding: 40px;
+  color: white;
+}
+
+.hero-content {
+  max-width: 520px;
+}
+
+.hero h1 {
+  font-size: 43px;
+  margin: 0 0 10px;
+  color: #f6dfb7;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 22px;
+}
+
+.btn {
+  border: 0;
+  background: var(--gold);
+  color: white;
+  padding: 11px 23px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: #98713a;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--brown);
+  font-size: 28px;
+  margin: 32px 0 18px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.product {
+  background: var(--white);
+  border: 1px solid var(--soft);
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 18px;
+  box-shadow: 0 4px 14px #4b332810;
+}
+
+.product img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.product h3 {
+  margin: 10px 0 2px;
+  color: var(--brown);
+}
+
+.product p {
+  margin: 0 0 10px;
+  color: #755d4c;
+}
+
+.price {
+  font-weight: bold;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.form-card {
+  max-width: 480px;
+  margin: 30px auto;
+  background: var(--white);
+  padding: 28px;
+  border-radius: 15px;
+  border: 1px solid var(--soft);
+  box-shadow: 0 5px 18px #4b332812;
+}
+
+.form-card h2 {
+  text-align: center;
+  color: var(--brown);
+}
+
+.field {
+  margin: 14px 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d7c6ae;
+  border-radius: 8px;
+  font: inherit;
+  background: white;
+}
+
+.field input:focus {
+  outline: 2px solid #d8b777;
+}
+
+.form-card .btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.form-note {
+  text-align: center;
+}
+
+.form-note a {
+  color: #946b2e;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.about {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid var(--soft);
+  margin-top: 25px;
+}
+
+.about h2 {
+  color: var(--brown);
+}
+
+footer {
+  background: var(--brown);
+  color: #f8ead6;
+  text-align: center;
+  padding: 22px 15px;
+  margin-top: 35px;
+}
+
+#message {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  background: var(--brown);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 9px;
+  display: none;
+  z-index: 10;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero {
+    min-height: 300px;
+    padding: 25px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .logo {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">عبق ✦</div>
+
+  <nav>
+    <button class="active" data-page="home">الرئيسية</button>
+    <button data-page="login">تسجيل الدخول</button>
+    <button data-page="register">إنشاء حساب</button>
+  </nav>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1>عبق.. لأن لكل لحظة عطراً</h1>
+
+      <p>
+        اكتشفي مجموعتنا المختارة من العطور
+        التي تترك أثراً جميلاً أينما كنتِ.
+      </p>
+
+      <button class="btn" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+        اكتشفي العطور
+      </button>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="collection">
+    مختاراتنا المميزة
+  </h2>
+
+  <div class="products">
+
+    <article class="product">
+      <img src="%D8%B9%D8%A8%D9%82%20_%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B7%D9%88%D8%B1_files/photo-1594035910387-fea47794261f_jPIS.avif" alt="عطر لمسة الورد">
+
+      <h3>عطر لمسة الورد</h3>
+      <p>رائحة زهرية ناعمة ومنعشة</p>
+      <div class="price">180 ريال</div>
+    </article>
+
+    <article class="product">
+      <img src="%D8%B9%D8%A8%D9%82%20_%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B7%D9%88%D8%B1_files/photo-1541643600914-78b084683601_jPIS.avif" alt="عطر سحر المساء">
+
+      <h3>عطر سحر المساء</h3>
+      <p>مزيج دافئ من العنبر والعود</p>
+      <div class="price">230 ريال</div>
+    </article>
+
+    <article class="product">
+      <img src="%D8%B9%D8%A8%D9%82%20_%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B7%D9%88%D8%B1_files/photo-1592945403244-b3fbafd7f539_jPIS.avif" alt="عطر نسيم الصباح">
+
+      <h3>عطر نسيم الصباح</h3>
+      <p>نفحات منعشة تناسب كل يوم</p>
+      <div class="price">150 ريال</div>
+    </article>
+
+  </div>
+
+  <div class="about">
+    <h2>عن متجر عبق</h2>
+
+    <p>
+      عبق متجر افتراضي متخصص في عرض العطور.
+      نهدف إلى تقديم تجربة تصفح سهلة وأنيقة
+      تساعد الزائر على اكتشاف العطر المناسب له.
+    </p>
+
+    <p>
+      <strong>تواصل معنا:</strong>
+      info@abq-store.com | 0500000000
+    </p>
+
+    <p>
+      <strong>حقوق الموقع:</strong>
+      جميع الحقوق محفوظة لمتجر عبق © 2026
+    </p>
+  </div>
+
+</section>
+
+<section id="login" class="page">
+
+  <form class="form-card" id="loginForm">
+
+    <h2>تسجيل الدخول</h2>
+
+    <div class="field">
+      <label for="loginUser">اسم المستخدم</label>
+      <input id="loginUser" type="text" placeholder="أدخلي اسم المستخدم" required="">
+    </div>
+
+    <div class="field">
+      <label for="loginPassword">كلمة المرور</label>
+      <input id="loginPassword" type="password" placeholder="أدخلي كلمة المرور" minlength="6" required="">
+    </div>
+
+    <button class="btn" type="submit">دخول</button>
+
+    <p class="form-note">
+      ليس لديك حساب؟
+      <a data-link="register">إنشاء حساب جديد</a>
+    </p>
+
+  </form>
+
+</section>
+
+<section id="register" class="page">
+
+  <form class="form-card" id="registerForm">
+
+    <h2>إنشاء حساب جديد</h2>
+
+    <div class="field">
+      <label for="fullName">الاسم الكامل</label>
+      <input id="fullName" type="text" placeholder="أدخلي اسمك الكامل" required="">
+    </div>
+
+    <div class="field">
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" placeholder="name@example.com" required="">
+    </div>
+
+    <div class="field">
+      <label for="newPassword">كلمة المرور</label>
+      <input id="newPassword" type="password" placeholder="6 أحرف أو أكثر" minlength="6" required="">
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">تأكيد كلمة المرور</label>
+      <input id="confirmPassword" type="password" placeholder="أعيدي كتابة كلمة المرور" minlength="6" required="">
+    </div>
+
+    <button class="btn" type="submit">
+      إنشاء الحساب
+    </button>
+
+    <p class="form-note">
+      لديك حساب؟
+      <a data-link="login">تسجيل الدخول</a>
+    </p>
+
+  </form>
+
+</section>
+
+</main>
+
+<footer>
+  <p>عبق ✦ متجر العطور الافتراضي</p>
+  <p>info@abq-store.com | 0500000000</p>
+</footer>
+
+<div id="message" role="status"></div>
+
+<script>
+
+const pages = document.querySelectorAll('.page');
+const navButtons = document.querySelectorAll('nav button');
+
+function showPage(id) {
+
+  pages.forEach(page => {
+    page.classList.toggle('active', page.id === id);
+  });
+
+  navButtons.forEach(button => {
+    button.classList.toggle(
+      'active',
+      button.dataset.page === id
+    );
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+navButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    showPage(button.dataset.page);
+  });
+});
+
+document.querySelectorAll('[data-link]').forEach(link => {
+  link.addEventListener('click', () => {
+    showPage(link.dataset.link);
+  });
+});
+
+function notify(text) {
+
+  const box = document.getElementById('message');
+
+  box.textContent = text;
+  box.style.display = 'block';
+
+  setTimeout(() => {
+    box.style.display = 'none';
+  }, 3000);
+}
+
+document.getElementById('registerForm')
+.addEventListener('submit', function(event) {
+
+  event.preventDefault();
+
+  const password =
+  document.getElementById('newPassword').value;
+
+  const confirm =
+  document.getElementById('confirmPassword').value;
+
+  if (password !== confirm) {
+    notify('كلمتا المرور غير متطابقتين.');
+    return;
+  }
+
+  notify('تم التحقق من بيانات التسجيل بنجاح (عرض تجريبي).');
+
+  this.reset();
+});
+
+document.getElementById('loginForm')
+.addEventListener('submit', function(event) {
+
+  event.preventDefault();
+
+  notify('تم إرسال بيانات الدخول للعرض التجريبي.');
+
+  this.reset();
+});
+
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>

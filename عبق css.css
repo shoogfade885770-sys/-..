@@ -1,0 +1,301 @@
+:root {
+    --cream: #f8f3eb;
+    --white: #fffdf9;
+    --gold: #b68b45;
+    --brown: #4b3328;
+    --soft: #e9dcc9;
+    --text: #382a23;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+/* رأس الصفحة */
+
+header {
+    background: var(--brown);
+    color: white;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: bold;
+    color: #f2d7a4;
+}
+
+nav {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: 0;
+    padding: 9px 13px;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 7px;
+}
+
+nav button:hover,
+nav button.active {
+    background: var(--gold);
+}
+
+/* المحتوى */
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 18px;
+    min-height: 65vh;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* الواجهة الرئيسية */
+
+.hero {
+    background:
+    linear-gradient(
+        110deg,
+        rgba(49,31,23,.82),
+        rgba(49,31,23,.38)
+    ),
+    url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1500&q=85')
+    center/cover;
+
+    min-height: 360px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+    color: white;
+}
+
+.hero-content {
+    max-width: 520px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    margin: 0 0 10px;
+    color: #f6dfb7;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+/* الأزرار */
+
+.btn {
+    border: 0;
+    background: var(--gold);
+    color: white;
+    padding: 11px 23px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.btn:hover {
+    background: #98713a;
+}
+
+/* العناوين */
+
+.section-title {
+    text-align: center;
+    color: var(--brown);
+    font-size: 28px;
+    margin: 32px 0 18px;
+}
+
+/* المنتجات */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+}
+
+.product {
+    background: var(--white);
+    border: 1px solid var(--soft);
+    border-radius: 14px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 18px;
+    box-shadow: 0 4px 14px #4b332810;
+}
+
+.product img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.product h3 {
+    margin: 10px 0 2px;
+    color: var(--brown);
+}
+
+.product p {
+    margin: 0 0 10px;
+    color: #755d4c;
+}
+
+.price {
+    font-weight: bold;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+/* نماذج التسجيل والدخول */
+
+.form-card {
+    max-width: 480px;
+    margin: 30px auto;
+    background: var(--white);
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid var(--soft);
+    box-shadow: 0 5px 18px #4b332812;
+}
+
+.form-card h2 {
+    text-align: center;
+    color: var(--brown);
+}
+
+.field {
+    margin: 14px 0;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7c6ae;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+}
+
+.field input:focus {
+    outline: 2px solid #d8b777;
+}
+
+.form-card .btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.form-note {
+    text-align: center;
+}
+
+.form-note a {
+    color: #946b2e;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* عن المتجر */
+
+.about {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid var(--soft);
+    margin-top: 25px;
+}
+
+.about h2 {
+    color: var(--brown);
+}
+
+/* التذييل */
+
+footer {
+    background: var(--brown);
+    color: #f8ead6;
+    text-align: center;
+    padding: 22px 15px;
+    margin-top: 35px;
+}
+
+/* الرسائل */
+
+#message {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    background: var(--brown);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    display: none;
+    z-index: 10;
+}
+
+/* توافق الجوال */
+
+@media (max-width: 600px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 300px;
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .logo {
+        width: 100%;
+    }
+}
